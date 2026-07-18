@@ -1,66 +1,25 @@
-import { useEffect, useState } from "react"
+import { createContext } from "react";
+import User from "./components/User";
 
+// -------- Context ----------
+export const Data = createContext<string>("");
+export const Data2 = createContext<number>(0);
 
-type User = {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
-  address: {
-    street: string,
-    suite: string,
-    city: string,
-    zipcode: string
-  };
-  phone: string;
-  website: string;
-  company: {
-    name: string,
-    catchPhrase: string,
-    bs: string;
-  }
-
-}
 const App = () => {
-  const [data, setData] = useState<User[]>([]);
+  // -------- variables ----------
+  const name = "John";
+  const age = 22;
 
-  useEffect(() => {
-    async function getData() {
-      const response = await fetch("https://jsonplaceholder.typicode.com/users");
-      const data = await response.json();
-      if (data && data.length) setData(data);
-    }
-    getData();
-  })
+
   return (
-    <div style={{ background: "white" }}>
-      <ul>
-        {data.map((item) => (
-          <li key={item.id} style={{ borderRadius: "10px", border: "2px solid white", background: "#c1eaf4", color: "black" }}>
-            <p>{item.id}</p>
-            <p>{item.name}</p>
-            <p>{item.username}</p>
-            <p>{item.email}</p>
-            <p>{item.address.street}</p>
-            <p>{item.address.suite}</p>
-            <p>{item.address.city}</p>
-            <p>{item.address.zipcode}</p>
-            <p>{item.phone}</p>
-            <p>{item.website}</p>
-            <p>{item.company.name}</p>
-            <p>{item.company.catchPhrase}</p>
-            <p>{item.company.bs}</p>
-
-
-
-
-
-
-
-
-          </li>
-        ))}
-      </ul>
+    <div>
+      <div>
+        <Data.Provider value={name}>
+          <Data2.Provider value={age}>
+            <User />
+          </Data2.Provider>
+        </Data.Provider>
+      </div>
     </div>
   )
 }
